@@ -522,7 +522,7 @@ article .table-wrap th{font-weight:bold}
       body { font-size: 1rem; }
     }
 </style></head>
-<body><header class="hero"><div class="container"><div class="top-bar"><a href="../../">Home</a><a class="signature" href="../../"><canvas width="450" height="156" aria-hidden="true"></canvas>Simone De Santis</a><button class="theme-btn" type="button" id="theme">Light mode</button></div><h1>Fixing Dell XPS 15 9510 audio on Linux</h1><h2 id="problem">1. The problem</h2><p>On Windows 11, music sounds surprisingly full on our Dell XPS 15 9510. On Linux, the same song sounds quieter. The vocals are clear, but the bass line is hard to hear.</p>
+<body><header class="hero"><div class="container"><div class="top-bar"><nav aria-label="Blog"><a href="../">All posts</a></nav><a class="signature" href="../../"><canvas width="450" height="156" aria-hidden="true"></canvas>Simone De Santis</a><button class="theme-btn" type="button" id="theme">Light mode</button></div><h1>Fixing Dell XPS 15 9510 audio on Linux</h1><h2 id="problem">1. The problem</h2><p>On Windows 11, music sounds surprisingly full on our Dell XPS 15 9510. On Linux, the same song sounds quieter. The vocals are clear, but the bass line is hard to hear.</p>
 <p>Sometimes the bass disappears completely after a short pause or when the laptop wakes from sleep. The upper speakers keep playing while both woofers go silent.</p>
 <p>That left us with two questions. Why do the woofers sometimes stop playing? And why is the bass still weak when they’re working?</p></div></header>
 <main class="container"><blockquote>
@@ -912,7 +912,7 @@ Static EQ → Three-band dynamics → Level control → Lookahead limiter</p>
 <li><strong>Keep the woofers working after sleep.</strong> Start both amplifiers at boot and restart them whenever the codec wakes. That lets the codec save power between songs.</li>
 <li><strong>Restore bass below 250 Hz.</strong> Windows disables the codec’s high-pass filter when playback starts. Applying the same two settings on Linux restored the low frequencies reaching the woofers.</li>
 </ul>
-<p>Before making the bass change the default, we still need to verify speaker protection at high volume.</p></article><a class="return" href="../../">Back home</a></main><dialog aria-label="Full-size figure"><button class="theme-btn" type="button" onclick="this.parentNode.close()">Close ×</button><div></div></dialog>
+<p>Before making the bass change the default, we still need to verify speaker protection at high volume.</p></article><nav class="return" aria-label="More posts"><a href="../">All posts</a></nav></main><dialog aria-label="Full-size figure"><button class="theme-btn" type="button" onclick="this.parentNode.close()">Close ×</button><div></div></dialog>
 <script>
 const modal=document.querySelector('dialog'), holder=modal.querySelector('div');
 let sourceFigure;

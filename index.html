@@ -24,17 +24,9 @@
       margin: 0 0 1rem;
     }
     a { color: inherit; text-underline-offset: .16em; }
-    .posts {
-      padding: 0;
-      margin: 1.4rem auto 0;
-      max-width: 30rem;
-      list-style: none;
-      text-wrap: balance;
-    }
-    .posts li + li { margin-top: .75rem; }
-    .posts a:hover, .posts a:focus-visible { color: #0965cf; }
+    a:hover, a:focus-visible { color: #0965cf; }
     @media (prefers-color-scheme: dark) {
-      .posts a:hover, .posts a:focus-visible { color: #72baff; }
+      a:hover, a:focus-visible { color: #72baff; }
     }
     canvas {
       display: block;
@@ -48,9 +40,7 @@
   <main>
     <canvas width="450" height="156" aria-hidden="true"></canvas>
     <h1>Simone De Santis</h1>
-    <ul class="posts" aria-label="Posts">
-      <li><a href="posts/xps-9510-linux-audio/">Fixing Dell XPS 15 9510 audio on Linux</a></li>
-    </ul>
+    <a href="posts/xps-9510-linux-audio/">Posts</a>
   </main>
   <script>
     const canvas = document.querySelector('canvas');
