@@ -24,12 +24,119 @@
       margin: 0 0 1rem;
     }
     a { color: inherit; text-underline-offset: .16em; }
+    .posts {
+      padding: 0;
+      margin: 1.4rem auto 0;
+      max-width: 30rem;
+      list-style: none;
+      text-wrap: balance;
+    }
+    .posts li + li { margin-top: .75rem; }
+    .posts a:hover, .posts a:focus-visible { color: #0965cf; }
+    @media (prefers-color-scheme: dark) {
+      .posts a:hover, .posts a:focus-visible { color: #72baff; }
+    }
+    canvas {
+      display: block;
+      width: min(81vw, 25rem);
+      height: auto;
+      margin: 0 auto .65rem;
+    }
   </style>
 </head>
 <body>
   <main>
+    <canvas width="450" height="156" aria-hidden="true"></canvas>
     <h1>Simone De Santis</h1>
-    <a href="posts/">Posts</a>
+    <ul class="posts" aria-label="Posts">
+      <li><a href="posts/xps-9510-linux-audio/">Fixing Dell XPS 15 9510 audio on Linux</a></li>
+    </ul>
   </main>
+  <script>
+    const canvas = document.querySelector('canvas');
+    const ctx = canvas.getContext('2d');
+    const motion = matchMedia('(prefers-reduced-motion: reduce)');
+    const dark = matchMedia('(prefers-color-scheme: dark)');
+    const tau = 2 * Math.PI;
+    const tracks = 13;
+    const steps = 80;
+    const resolution = Math.min(2, devicePixelRatio);
+    canvas.width = Math.round(450 * resolution);
+    canvas.height = Math.round(156 * resolution);
+    ctx.scale(resolution, resolution);
+
+    // Project a slowly twisting ribbon of parallel paths onto the canvas.
+    const paths = Array.from({length: tracks}, (_, lane) => {
+      const offset = (lane - 6) / 6;
+      return Array.from({length: steps + 1}, (_, i) => {
+        const u = i / steps;
+        const radius = 12 + 37 * Math.sin(Math.PI * u * .82);
+        return {
+          u, x: (u - .5) * 405,
+          y: 17 * Math.sin(tau * u + .3),
+          angle: 5.7 * u - 1.1 + .26 * offset,
+          radius: radius * offset,
+          fade: Math.min(1, u * 10, (1 - u) * 10)
+        };
+      });
+    });
+
+    function draw(time) {
+      ctx.clearRect(0, 0, 450, 156);
+      const ink = dark.matches ? '#d3e2f5' : '#1c395b';
+      const blue = dark.matches ? '#52baff' : '#0069ed';
+      const rotation = .43 * Math.sin(time * .82);
+      for (const [lane, path] of paths.entries()) {
+        ctx.beginPath();
+        for (const p of path) {
+          const angle = p.angle + rotation;
+          const depth = p.radius * Math.sin(angle);
+          p.scale = 330 / (330 - depth);
+          p.px = 225 + p.x * p.scale;
+          p.py = 78 + (p.y + p.radius * Math.cos(angle)) * p.scale;
+          ctx.lineTo(p.px, p.py);
+        }
+        ctx.strokeStyle = lane % 3 === 0 ? blue : ink;
+        ctx.lineWidth = .7;
+        ctx.globalAlpha = .15;
+        ctx.stroke();
+        for (let j = 0; j < 9; j++) {
+          const seed = j * 13 + lane;
+          const speed = 1.35 + (lane * 7 % 13) * .05;
+          const index = ((time * speed + seed * .618034) % 1) * steps;
+          const i = Math.floor(index);
+          const a = path[i], b = path[i + 1];
+          const x = a.px + (b.px - a.px) * (index - i);
+          const y = a.py + (b.py - a.py) * (index - i);
+          const accent = seed % 3 === 0;
+          const size = (accent ? 2 : 1.35) * a.scale ** 3;
+          ctx.fillStyle = accent ? blue : ink;
+          ctx.globalAlpha = Math.min(1, .77 * a.scale ** 4) * a.fade;
+          ctx.beginPath();
+          ctx.arc(x, y, size, 0, tau);
+          ctx.fill();
+        }
+      }
+    }
+
+    let frame, last = -Infinity;
+    function animate(now) {
+      if (now - last >= 1000 / 60 - 1) {
+        draw(now / 1000);
+        last = now;
+      }
+      frame = requestAnimationFrame(animate);
+    }
+    function refresh() {
+      cancelAnimationFrame(frame);
+      if (document.hidden) return;
+      draw(0);
+      if (!motion.matches) frame = requestAnimationFrame(animate);
+    }
+    document.addEventListener('visibilitychange', refresh);
+    motion.addEventListener('change', refresh);
+    dark.addEventListener('change', refresh);
+    refresh();
+  </script>
 </body>
 </html>
